@@ -66,7 +66,7 @@ jobs:
           subject-path: "dist/*"
 
       - name: Install cosign
-        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
           cosign-release: "v2.4.3"
 
@@ -130,7 +130,7 @@ jobs:
       # suite's release invariants require; the action's default title is
       # the bare tag.
       - name: Create GitHub release
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
           name: acmt001-lsp ${{ steps.notes.outputs.version }}
           body_path: release_notes.md
@@ -195,7 +195,7 @@ jobs:
           .sbom-env/bin/pip check
 
       - name: Generate SPDX SBOM (JSON)
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           path: .sbom-env
           format: spdx-json
@@ -204,7 +204,7 @@ jobs:
           upload-release-assets: false
 
       - name: Generate CycloneDX SBOM (JSON)
-        uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
           path: .sbom-env
           format: cyclonedx-json
