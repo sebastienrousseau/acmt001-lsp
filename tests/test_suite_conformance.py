@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 """Suite conformance: the invariants every repository in the family holds.
 
@@ -585,7 +585,7 @@ def test_a_release_workflow_publishes_on_a_tag() -> None:
 # ---------------------------------------------------------------------------
 # This file
 # ---------------------------------------------------------------------------
-CANONICAL_SHA256 = "1e97be851b8ace594a7ef14f912f5d33ddd4ec84184051ad8a182aa9377aa4d1"  # fmt: skip # noqa: E501
+CANONICAL_SHA256 = "f2ff462ce343627f86f17fd3d29debf6faa6446743fd1569214254b31dee9c7a"  # fmt: skip # noqa: E501
 
 
 def test_this_file_is_the_canonical_copy() -> None:
