@@ -8,7 +8,8 @@ pip-audit>=2.10
 # PYSEC-2026-4175/4176/4177, certifi PYSEC-2026-4320 (GHSA-6q48-6c7w-9gw2).
 urllib3>=2.8.0
 certifi>=2026.10.23
-# filelock <= 4.2.0 (GHSA-9vhv-jxww-xfm5, GHSA-567q-5qvw-pf92,
-# GHSA-v4x8-3wr5-3wq8) is fixed in 4.2.1, which needs Python 3.11, so this
-# file is compiled for 3.12 only.
-filelock>=4.2.1
+# filelock < 4.3.0: GHSA-jcf5-mpj4-xfg8 and 29 other advisories published
+# 2026-12-04, all fixed in 4.3.0 (earlier: GHSA-9vhv-jxww-xfm5,
+# GHSA-567q-5qvw-pf92 and GHSA-v4x8-3wr5-3wq8, fixed in 4.2.1). filelock
+# needs Python 3.11, so this file is compiled for 3.12 only.
+filelock>=4.3.0
