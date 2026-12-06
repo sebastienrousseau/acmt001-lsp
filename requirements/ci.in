@@ -19,4 +19,4 @@ mypy>=1.11,<3
 bandit>=1.7.0,<2
 # Complexity gate: scripts/check_complexity.py.
 radon>=6.0.1,<7
-complexipy>=8.1,<9
+complexipy>=8.1,<10
