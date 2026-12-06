@@ -20,6 +20,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   check accepts a published GitHub release as well as a tag push, and
   the scheduled-check test matches `pypi` as a bare word rather than
   the `pypi.org` hostname, which CodeQL read as URL sanitisation.
+- Dependency updates folded from Dependabot (#25, #28, #31, #34, #36):
+  anyio 4.16.0 and certifi 2026.11.20 (both floored in the
+  `requirements/*.in` that name them), packaging 26.4, ruff 0.17.6 and
+  complexipy 9.0.0 (range widened to `<10` in `pyproject.toml` and
+  `requirements/ci.in`). complexipy 9 scores cognitive complexity
+  differently, so `compare()` in `scripts/check_complexity.py` is split
+  in two to stay within the ceiling.
 
 ### Security
 
