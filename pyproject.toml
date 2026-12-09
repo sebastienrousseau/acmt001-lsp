@@ -19,7 +19,7 @@ python = ">=3.11,<4.0"
 # The suite releases in lockstep, core first: the floor is this release.
 acmt001 = ">=0.0.15,<1"
 # pygls.lsp.server and the publish API the server uses arrived in 2.0.
-pygls = ">=2.0,<3"
+pygls = ">=2.0,<4"
 
 [tool.poetry.group.dev.dependencies]
 # Mirrors requirements/ci.in, the hash-pinned set CI installs.
