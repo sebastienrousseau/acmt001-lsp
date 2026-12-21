@@ -130,7 +130,7 @@ jobs:
       # suite's release invariants require; the action's default title is
       # the bare tag.
       - name: Create GitHub release
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           name: acmt001-lsp ${{ steps.notes.outputs.version }}
           body_path: release_notes.md
