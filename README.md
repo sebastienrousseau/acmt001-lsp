@@ -91,6 +91,10 @@ and **pip**. It pulls in the core [`acmt001`][acmt001] library and
 python -m pip install acmt001-lsp
 ```
 
+From a checkout, `make man` builds the manual page, and
+`make PREFIX=$HOME/.local install` installs it with a launcher, so that
+`man acmt001-lsp` works without a network.
+
 Verify the installation:
 
 ```sh
@@ -277,7 +281,7 @@ See [docs/benchmarks.md](docs/benchmarks.md) for the full picture.
 ```bash
 git clone https://github.com/sebastienrousseau/acmt001-lsp.git && cd acmt001-lsp
 mise install
-make install      # .venv from the hash-pinned requirements/ci.txt
+make -f Makefile install  # .venv from the hash-pinned requirements/ci.txt
 ```
 
 A `Makefile` orchestrates the quality gates (kept in lockstep with CI):

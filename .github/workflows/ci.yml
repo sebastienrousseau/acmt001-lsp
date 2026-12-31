@@ -95,6 +95,11 @@ jobs:
       - name: Mypy
         run: mypy acmt001_lsp/
 
+      # Installs into an empty folder; fails when a program has no manual
+      # page there or man says anything about it.
+      - name: Manual pages
+        run: make man-check MAN_PYTHON=python
+
       # Per function: cyclomatic <= 10, cognitive <= 15 (complexipy),
       # Halstead difficulty <= 30, <= 60 lines; <= 500 lines per file.
       # Offenders that predate the gate live in complexity-baseline.json,
