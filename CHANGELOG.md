@@ -7,8 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- A manual page, `acmt001-lsp(1)`. `make man` generates it from the
+  parser of the command line, with `scripts/gen_cli_docs.py`; what the
+  parser does not know (exit status, examples) is in
+  `scripts/man_pages.py`. A test compares the page with `--help`, in both
+  directions.
+- `GNUmakefile`: `make install` and `make uninstall` with `PREFIX` and
+  `DESTDIR` for the launcher and its page, as in pain001. `make man-check`,
+  run in CI, installs into an empty folder and fails when a program has
+  no page or `man` gives a warning.
+- `acmt001-lsp --help` and `--version`: they used to start the server.
+
 ### Changed
 
+- With GNU make, `make install` is now the Unix install. For the CI
+  environment in `.venv`, use `make -f Makefile install`.
+- An unknown option now ends the server with status 2. Before, it
+  ignored its whole command line. `--stdio`, which some editors pass, is
+  accepted.
+- Dependency updates folded from Dependabot (#48 to #52, #54, #55) into
+  `requirements/`: opentelemetry-api 1.46.2 (runtime), mypy 2.5.0 and
+  ruff 0.17.8 (CI), filelock 4.7.0, urllib3 2.8.1 and docutils 0.23.2
+  (audit and build), and the action pins.
 - The shared suite conformance file is split by theme into
   `tests/test_suite_conformance.py` (versioning, the coverage gate, the
   Python floor) and `tests/test_suite_conformance_tooling.py` (shipped
@@ -30,6 +52,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- `docutils >= 0.23.1` in the build tree: earlier releases have
+  GHSA-c3cf-rq9c-2hg9 and GHSA-v94f-35v7-v735.
 - `requirements/audit.in` floors `filelock >= 4.3.0` and
   `requirements/audit.txt` locks 4.3.3 (it pinned 4.2.4), so none of the
   30 filelock advisories published on 2026-12-04 (GHSA-jcf5-mpj4-xfg8

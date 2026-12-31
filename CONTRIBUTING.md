@@ -60,7 +60,7 @@ pip install poetry
    mypy, bandit, the version check, examples and the benchmark), from
    the same hash-pinned requirements CI installs:
    ```bash
-   make install
+   make -f Makefile install
    make check
    ```
 5. **Sign off, sign and commit**:

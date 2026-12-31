@@ -56,6 +56,7 @@ types.
 from __future__ import annotations
 
 import json
+from collections.abc import Sequence
 from typing import Any
 
 from acmt001 import services
@@ -63,6 +64,7 @@ from lsprotocol import types as lsp
 from pygls.lsp.server import LanguageServer
 
 from . import __version__
+from ._cli import build_parser
 
 DEFAULT_MESSAGE_TYPE = "acmt.007.001.05"
 
@@ -400,8 +402,9 @@ def hover(ls: LanguageServer, params: lsp.HoverParams) -> lsp.Hover | None:
     return lsp.Hover(contents=text)
 
 
-def main() -> None:
+def main(argv: Sequence[str] | None = None) -> None:
     """Start the ``acmt001-lsp`` language server over stdio."""
+    build_parser().parse_args(argv)
     server.start_io()
 
 

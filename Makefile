@@ -5,18 +5,22 @@
 # `make install` builds that environment in .venv.
 
 PY ?= .venv/bin/python
+MAN_PYTHON ?= $(PY)
 PKG := acmt001_lsp
 
-.PHONY: help install test lint format type-check security complexity verify-versions audit pip-compile fuzz examples bench check clean
+.PHONY: help install man test lint format type-check security complexity verify-versions audit pip-compile fuzz examples bench check clean
 
 help: ## Show this help message
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | \
 		awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-20s\033[0m %s\n", $$1, $$2}'
 
+# GNUmakefile, which GNU make reads first, has the Unix install contract.
+ifndef GNUMAKEFILE_LOADED
 install: ## Create/refresh .venv from the hash-pinned CI tree
 	python3 -m venv .venv
 	$(PY) -m pip install --require-hashes -r requirements/ci.txt
 	$(PY) -m pip install --no-deps --no-build-isolation -e .
+endif
 
 test: ## Run tests with the 100% coverage gate
 	$(PY) -m pytest tests/ -v
@@ -75,6 +79,9 @@ bench: ## The benchmark in quick mode (what CI runs)
 	$(PY) benches/bench_diagnostics.py --quick
 
 check: lint type-check security complexity verify-versions test examples bench ## Run every gate CI runs on a pull request
+
+man: ## Generate the manual pages in build/man from the CLI definition
+	$(MAN_PYTHON) scripts/gen_cli_docs.py --out-dir $(or $(BUILD),build)
 
 clean: ## Remove build artifacts and caches
 	rm -rf build/ dist/ *.egg-info .eggs/

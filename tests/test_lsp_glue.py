@@ -346,8 +346,22 @@ class TestWiring:
         monkeypatch.setattr(
             lsp_server.server, "start_io", lambda: started.append(True)
         )
-        lsp_server.main()
-        assert started == [True]
+        lsp_server.main([])
+        lsp_server.main(["--stdio"])
+        assert started == [True, True]
+
+    @pytest.mark.parametrize(
+        ("option", "status"), [("--help", 0), ("--version", 0), ("-x", 2)]
+    )
+    def test_these_options_do_not_start_the_server(
+        self, monkeypatch, option, status
+    ):
+        monkeypatch.setattr(
+            lsp_server.server, "start_io", lambda: pytest.fail("started")
+        )
+        with pytest.raises(SystemExit) as ended:
+            lsp_server.main([option])
+        assert ended.value.code == status
 
     def test_the_server_reports_the_package_version(self):
         """A literal here had already outlived the release it named."""
